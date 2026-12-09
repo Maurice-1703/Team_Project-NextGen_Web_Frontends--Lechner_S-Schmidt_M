@@ -23,9 +23,16 @@ function changeFilter(key: keyof SessionFilters, event: Event) {
 
     <label>
       Track
-      <select :value="filters.track" @change="changeFilter('track', $event)">
+      <select
+        :value="filters.track"
+        @change="changeFilter('track', $event)"
+      >
         <option value="">Alle Tracks</option>
-        <option v-for="track in tracks" :key="track.id" :value="track.id">
+        <option
+          v-for="track in tracks"
+          :key="track.id"
+          :value="track.id"
+        >
           {{ track.name }}
         </option>
       </select>
@@ -33,21 +40,40 @@ function changeFilter(key: keyof SessionFilters, event: Event) {
 
     <label>
       Konferenztag
-      <select :value="filters.day" @change="changeFilter('day', $event)">
+      <select
+        :value="filters.day"
+        @change="changeFilter('day', $event)"
+      >
         <option value="">Alle Tage</option>
-        <option v-for="day in days" :key="day" :value="day">{{ day }}</option>
+        <option
+          v-for="day in days"
+          :key="day"
+          :value="day"
+        >{{ day }}</option>
       </select>
     </label>
 
     <label>
       Level
-      <select :value="filters.level" @change="changeFilter('level', $event)">
+      <select
+        :value="filters.level"
+        @change="changeFilter('level', $event)"
+      >
         <option value="">Alle Level</option>
-        <option v-for="level in levels" :key="level" :value="level">{{ level }}</option>
+        <option
+          v-for="level in levels"
+          :key="level"
+          :value="level"
+        >{{ level }}</option>
       </select>
     </label>
 
-    <button type="button" @click="emit('reset')">Filter zurücksetzen</button>
+    <button
+      type="button"
+      @click="emit('reset')"
+    >
+      Filter zurücksetzen
+    </button>
   </fieldset>
 </template>
 

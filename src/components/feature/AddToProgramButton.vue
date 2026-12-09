@@ -25,7 +25,11 @@ function toggle(): void {
 </script>
 
 <template>
-  <button type="button" :disabled="!isReady" @click="toggle">
+  <button
+    type="button"
+    :disabled="!isReady"
+    @click="toggle"
+  >
     <!-- Beschriftung je nach Zustand -> ternärer Operator: bedingung ? wennJa : wennNein -->
     {{ selected ? 'Aus meinem Programm entfernen' : 'Zu meinem Programm hinzufügen' }}
   </button>

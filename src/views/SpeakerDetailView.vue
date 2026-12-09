@@ -13,7 +13,10 @@ const sessions = computed(() => getSessionsBySpeakerId(props.id))
 </script>
 
 <template>
-  <section v-if="speaker" class="speaker-profile">
+  <section
+    v-if="speaker"
+    class="speaker-profile"
+  >
     <RouterLink :to="{ name: 'speakers' }">Zur Speakerübersicht</RouterLink>
 
     <header>
@@ -24,8 +27,14 @@ const sessions = computed(() => getSessionsBySpeakerId(props.id))
     <p>{{ speaker.bio }}</p>
 
     <h2>Sessions</h2>
-    <ul class="session-list" role="list">
-      <li v-for="session in sessions" :key="session.id">
+    <ul
+      class="session-list"
+      role="list"
+    >
+      <li
+        v-for="session in sessions"
+        :key="session.id"
+      >
         <SessionCard :session="session" />
       </li>
     </ul>
