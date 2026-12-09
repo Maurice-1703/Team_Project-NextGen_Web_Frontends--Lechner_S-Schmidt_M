@@ -24,9 +24,9 @@ export default defineConfigWithVueTs(
     ignores: ['dist/**', 'dev-dist/**', 'node_modules/**'],
   },
  
-  // 2. Vue-Regeln: 'flat/essential'
+  // 2. Vue-Regeln: 'flat/recommended'
   // - enthält nur Regeln gegen echte Fehler (z. B. ungültiges <template>, fehlender :key bei v-for)
-  // - 'flat/essential':  prüft zusätzlich Formatierung (z. B. ein Attribut pro Zeile)
+  // - 'flat/recommended':  prüft zusätzlich Formatierung (z. B. ein Attribut pro Zeile)
   pluginVue.configs['flat/recommended'],
  
   // 3. TypeScript-Regeln: 'recommendedTypeChecked'

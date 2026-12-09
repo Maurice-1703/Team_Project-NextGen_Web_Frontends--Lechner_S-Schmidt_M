@@ -14,7 +14,7 @@
 - **Zweck:** Ich habe wissen wollen, woher die vulnerabilities kommen und wie ich diese am besten beheben kann
 - **Übernommen:** `npm audit fix` ausgeführt und mit `npm audit` geprüft
 - **Korrigiert/Abgelehnt:** Laut Claude seien die restlichen 4 Meldungen unbedenklich und `--foce`als Fix würde `vite-plugin-pwa` auf eine alte Version zurücksetzen
-- **Prüfmethode:** Test in der Konsole
+- **Prüfmethode:** Test in der Konsole: `npm audit` vorher 6, nachher 4 Meldungen, `npm run build` erfolgreich
 
 ---
 
