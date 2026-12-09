@@ -8,8 +8,14 @@ const { speakers } = useConferenceData()
 <template>
   <section class="speakers">
     <h1>Speaker</h1>
-    <ul class="speaker-list" role="list">
-      <li v-for="speaker in speakers" :key="speaker.id">
+    <ul
+      class="speaker-list"
+      role="list"
+    >
+      <li
+        v-for="speaker in speakers"
+        :key="speaker.id"
+      >
         <SpeakerCard :speaker="speaker" />
       </li>
     </ul>

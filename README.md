@@ -42,6 +42,18 @@ npm run preview
 
 `npm run build` prüft TypeScript und erzeugt mit `vite-ssg` die statischen Seiten in `dist/`. Die Vorschau ist normalerweise unter `http://localhost:4173` erreichbar. Beide Server lassen sich mit `Ctrl+C` beenden. In Windows PowerShell kannst du bei Bedarf `npm.cmd` anstelle von `npm` verwenden.
 
+## Codequalität und Qualitäts-Gate
+
+ESLint prüft Vue- und TypeScript-Code nach den Regeln in `eslint.config.js`. Neben den empfohlenen Regeln für Vue (`flat/recommended`) und TypeScript blockt das Gate unter anderem `any`, unbenutzte Variablen, Magic Numbers und `console.log`.
+
+```bash
+npm run lint         # ESLint, Warnungen zählen als Fehler (--max-warnings 0)
+npm run type-check   # TypeScript-Typprüfung mit vue-tsc
+npx eslint . --fix   # behebt Formatierungsprobleme automatisch
+```
+
+Bei jedem Pull Request und jedem Push auf `main` führt GitHub Actions beide Prüfungen aus (`.github/workflows/lint.yml`). Ein Ruleset auf `main` verlangt einen Pull Request und einen grünen Check `lint`. Schlägt eine Prüfung fehl, ist der Merge gesperrt.
+
 ## Routen
 
 | Adresse | Inhalt |
@@ -99,14 +111,15 @@ Die Konferenzdaten liegen in `src/assets/data/conference-data.json`. `useConfere
 ## Projektstruktur
 
 ```text
-docs/schritt1/        Branding, Architektur, State-Management und Technologie
-docs/schritt2/        Rendering-ADR und persönliche AI-Logs
-docs/schritt3/        PWA-Setup, Offline-Konzept, Entscheidungsprotokoll, Nachweis und AI-Logs
+.github/workflows/   CI-Workflow für Lint und Typprüfung
+docs/schritt1/       Branding, Architektur, State-Management und Technologie
+docs/schritt2/       Rendering-ADR und persönliche AI-Logs
+docs/schritt3/       PWA-Setup, Offline-Konzept, Entscheidungsprotokoll, Nachweis und AI-Logs
+docs/schritt4/       AI-Logs, Nachweis des Lint-Gates
 tokens/              Design-Tokens für Farben, Typografie und Abstände
 src/
   assets/data/       Konferenzdatensatz
   components/
-    base/            Allgemeine UI-Bausteine
     feature/         Komponenten für Sessions, Speaker und Programmauswahl
     layout/          Seitenrahmen, Header und Navigation
   composables/       Datenzugriff und Session-Filter
@@ -115,6 +128,7 @@ src/
   styles/            Globale Basisstyles
   types/             TypeScript-Datenmodelle
   views/             Übersichten, Detailseiten und persönliches Programm
+eslint.config.js     Lint-Regeln für das Qualitäts-Gate
 ```
 
 ## Geplante Erweiterungen
@@ -126,15 +140,15 @@ src/
 ## AI-Reflexion
 
 1. Was hat uns beim AI-Einsatz am meisten überrascht und warum?
-- Maurice:
+- Maurice: Beim ersten Lauf hat das Gate nicht AI-Code gefunden, sondern die 5 leeren Platzhalter-Komponenten aus Schritt 1, sprich unsere eigenen Altlasten. Die Komponenten waren fehlerhaft, da sie nur ein leeres template-Tag hatten und nirgends importiert wurden. Seit Schritt 1 haben wir sie nicht weiter verwendet. Ich habe aber ehrlich gesagt nicht erwartet, dass das Gate AI-generierten Code, der behoben werden muss, findet. Bisher hat die Arbeit mit AI bis auf einige Ausnahmen reibungslos geklappt. In dem Sinne war ich eher davon überrascht wie gut die Zusammenarbeit mit zwei unterschiedlichen AIs an einem gemeinsamen Projekt funktioniert hat.
 - Sam:
 
 2. Eine konkrete Stelle, an der wir einen AI-Vorschlag bewusst abgelehnt oder stark verändert haben - was war der Auslöser?
-- Maurice:
+- Maurice: Claude hat flat/essential vorgeschlagen, jedoch habe ich mich für flat/recommended entschieden. Als Folge wurden ca. 100 Zeilen in 9 Dateien geändert, was außerdem ein Risiko für Merge-Konflikte mit Sam darstellte. Da ich wusste, dass Sam gerade nicht am Projekt arbeitet, habe ich mich dafür entschieden, damit eine striktere und einheitliche Formatierung in unserem Projekt zum Standard wird. Die AI hingegen hat nur auf möglichst wenig Aufwand optimiert. Dass `--fix` geholfen hat, habe ich an den 0 warnings und einem erfolgreichen build feststellen können.
 - Sam:
 
 3. Wo würden wir AI künftig bewusst nicht einsetzen - und warum nicht?
-- Maurice:
+- Maurice: Ich versuche so weit wie möglich Claude als Tutor zu benutzen und mir keine kompletten Files generieren zu lassen, damit das hier ein Lernprozess bleibt. Heute habe ich jedoch zum Beispiel `eslint.config.js` und `lint.yml` vollständig generieren lassen und dann nur kleine Änderungen vorgenommen. Testbeobachtungen würde ich in Zukunft weiterhin nicht von der AI übernehmen lassen, das klappt nicht einwandfrei - wie die Vergangenheit bereits gezeigt hat: Die AI sagte voraus, der Offline-Reload würde scheitern, DevTools zeigte jedoch die über `navigateFallback` ausgelieferte Seite.
 - Sam:
 
-### Gemeinsame Schlussbemerkung:
+### Gemeinsame Schlussbemerkung: TBD

@@ -4,7 +4,9 @@ import AppNav from './AppNav.vue'
 
 <template>
   <header>
-    <p class="brand">CouchCoding</p>
+    <p class="brand">
+      CouchCoding
+    </p>
     <AppNav />
   </header>
 </template>
