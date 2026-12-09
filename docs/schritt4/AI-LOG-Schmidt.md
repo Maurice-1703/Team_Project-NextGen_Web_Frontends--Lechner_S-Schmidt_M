@@ -51,18 +51,21 @@
 
 ---
 
-### Title
+### GitHub Ruleset Einstellungen
 
-- **Datum:**
-- **Prompt:**
-- **Zweck:**
-- **Übernommen:**
-- **Korrigiert/Abgelehnt:**
-- **Prüfmethode:**
+- **Datum:** 09.12.2026
+- **Prompt:** Wie genau aktiviere ich die Branch Protection bzw. mit welchen Einstellungen sollte ich das Ruleset am besten versehen?
+- **Zweck:** Hilfestellung bei der konkreten Einrichtung der Branch Protection bekommen
+- **Übernommen:** „Restrict deletions“ + „Block force pushes“ + „Require a pull request before merging“ an, „Require status checks to pass before merging“ an und Check lint ausgewählt
+- **Korrigiert/Abgelehnt:** „Required approvals“ nicht auf 1 gestellt (laut Claude), sondern auf 0 gelassen, damit im Notfall auch ohne Review gemerged werden kann (z.B. andere Person ist krank)
+- **Prüfmethode:** Test-PR
 
 ---
 
 ## Bewusst nicht mit AI
 
-- **Stelle:** 
-- **Begründung:** 
+- **Stelle:** Markenfarbe und Name in Schritt 1
+- **Begründung:** visuelle Identität sollte laut Szenario unser eigenes Branding sein
+
+- **Stelle:** Offline-Tests in Schritt 3
+- **Begründung:** die drei Szenarien habe ich selbst im Browser durchgeführt und beobachtet; Claude kann nicht sehen, was in meinem Browser passiert (Claude könnte nur vorhersagen, und die Vorhersage war sogar falsch)
