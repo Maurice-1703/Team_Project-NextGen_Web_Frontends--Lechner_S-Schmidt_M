@@ -121,3 +121,20 @@ src/
 
 - Session-Suche
 - Manueller Theme-Umschalter
+
+
+## AI-Reflexion
+
+1. Was hat uns beim AI-Einsatz am meisten überrascht und warum?
+- Maurice:
+- Sam:
+
+2. Eine konkrete Stelle, an der wir einen AI-Vorschlag bewusst abgelehnt oder stark verändert haben - was war der Auslöser?
+- Maurice:
+- Sam:
+
+3. Wo würden wir AI künftig bewusst nicht einsetzen - und warum nicht?
+- Maurice:
+- Sam:
+
+### Gemeinsame Schlussbemerkung:
