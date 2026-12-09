@@ -29,7 +29,18 @@
 
 ---
 
-### 3
+### `package.json` anpassen
+
+- **Datum:** 09.12.2026
+- **Prompt:** Wie muss ich die `package.json` für den Linter anpassen?
+- **Zweck:** Ich wollte wissen, welche Einträge in der .json genau fehlen und diese erklärt bekommen
+- **Übernommen:** `"lint": "eslint . --max-warnings 0"` und `"type-check": "vue-tsc -b"`
+- **Korrigiert/Abgelehnt:** unverändert übernommen
+- **Prüfmethode:** Ausführung von `npm run lint` `npm run type-check` (beides läuft ohne Ausgabe/Fehler durch)
+
+---
+
+### 4
 
 - **Datum:**
 - **Prompt:**
