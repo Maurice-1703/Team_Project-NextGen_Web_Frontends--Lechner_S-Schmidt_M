@@ -26,9 +26,7 @@ export default defineConfigWithVueTs(
  
   // 2. Vue-Regeln: 'flat/essential'
   // - enthält nur Regeln gegen echte Fehler (z. B. ungültiges <template>, fehlender :key bei v-for)
-  // - bewusst NICHT 'flat/recommended': das prüft zusätzlich Formatierung
-  //   (z. B. ein Attribut pro Zeile) und hätte bei uns ca. 40 reine Stil-Warnungen ausgelöst,
-  //   die wegen --max-warnings 0 jeden PR blockiert hätten
+  // - 'flat/essential':  prüft zusätzlich Formatierung (z. B. ein Attribut pro Zeile)
   pluginVue.configs['flat/recommended'],
  
   // 3. TypeScript-Regeln: 'recommendedTypeChecked'
