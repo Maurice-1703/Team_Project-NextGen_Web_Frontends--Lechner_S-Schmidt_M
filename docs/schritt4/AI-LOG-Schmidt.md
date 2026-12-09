@@ -18,14 +18,14 @@
 
 ---
 
-### 2
+### 2 ESLint Konfiguration
 
-- **Datum:**
-- **Prompt:**
-- **Zweck:**
-- **Übernommen:**
-- **Korrigiert/Abgelehnt:**
-- **Prüfmethode:**
+- **Datum:** 09.12.2026
+- **Prompt:** Für unser Vue-3-Projekt mit Vite, TypeScript und `<script setup>` brauchen wir brauche ESLint-Konfiguration, die als Qualitäts-Gate dient, mit folgenden Anforderungen: eine Regel gegen any / fehlende Typen; eine Regel gegen typische AI-Code-Smells (z. B. no-unused-vars, Magic Numbers); erkläre außerdem jede Regel in einem Satz
+- **Zweck:** Ich brauchte eine passende ESLint Konfiguration, da ich bisher noch nie eine selbst geschrieben habe
+- **Übernommen:** `eslint.config.js`, nach Wechsel zu `flat/recommended`: Ausführung von `npx eslint . --fix`
+- **Korrigiert/Abgelehnt:** `flat/essential` abgelehnt und stattdessen `flat/recommended` übernommen, da mir eine einheitliche und konsistente Formatierung wichtig ist 
+- **Prüfmethode:** eigener Lauf von `npx eslint .` (5 errors), erneut nach Wechsel zu `flat/recommended` (5 errors, 40 warnings)
 
 ---
 
