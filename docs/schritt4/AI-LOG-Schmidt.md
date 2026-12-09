@@ -7,7 +7,7 @@
 - Er muss alles erklären können (Peer-Review, Prüfung, AI-LOG.md). Begriffe präzise (ref, aufrufen, befüllen, computed berechnet), das Warum mitliefern ("..., weil sonst ..."), Konsequenzen konkret (was sieht der Nutzer, was passiert nach Reload). Er hat nur Vorerfahrungen in Basic HTML, CSS, JavaScript, deswegen Begriffe aus der Frontendentwicklung möglichst immer miterklären.
 ---
 
-### 1 Audit fix
+### Audit fix
 
 - **Datum:** 09.12.2026
 - **Prompt:** Warum könnte die Installation von ESLint zu vulnerabilities geführt haben? (Ausgabe von `npm audit` mitgeschickt)
@@ -18,7 +18,7 @@
 
 ---
 
-### 2 ESLint Konfiguration
+### ESLint Konfiguration
 
 - **Datum:** 09.12.2026
 - **Prompt:** Für unser Vue-3-Projekt mit Vite, TypeScript und `<script setup>` brauchen wir brauche ESLint-Konfiguration, die als Qualitäts-Gate dient, mit folgenden Anforderungen: eine Regel gegen any / fehlende Typen; eine Regel gegen typische AI-Code-Smells (z. B. no-unused-vars, Magic Numbers); erkläre außerdem jede Regel in einem Satz
@@ -40,7 +40,18 @@
 
 ---
 
-### 4
+### CI-Workflow
+
+- **Datum:** 09.12.2026
+- **Prompt:** Ich benötige Hilfe beim CI-Workflow für das aktuelle Projekt. Das Qualitäts-Gate soll bei jedem PR auf main und bei jedem Push auf main laufen, zusammen mit der Branch Protection ist der Merge dann gesperrt. Schreibe mir eine entsprechende Datei.
+- **Zweck:** die Angabe verlangt ein Gate, das „nicht nur lokales Hilfsmittel“ ist; daher der CI-Workflow, der bei jedem PR läuft
+- **Übernommen:** `.github/workflows/lint.yml`
+- **Korrigiert/Abgelehnt:** einige erklärende Kommentare gelöscht, um die Datei ein bisschen kompakter zu gestalten
+- **Prüfmethode:** erster grüne Lauf im Reiter „Actions“
+
+---
+
+### Title
 
 - **Datum:**
 - **Prompt:**
