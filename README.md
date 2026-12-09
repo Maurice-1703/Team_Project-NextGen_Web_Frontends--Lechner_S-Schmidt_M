@@ -106,7 +106,6 @@ tokens/              Design-Tokens für Farben, Typografie und Abstände
 src/
   assets/data/       Konferenzdatensatz
   components/
-    base/            Allgemeine UI-Bausteine
     feature/         Komponenten für Sessions, Speaker und Programmauswahl
     layout/          Seitenrahmen, Header und Navigation
   composables/       Datenzugriff und Session-Filter

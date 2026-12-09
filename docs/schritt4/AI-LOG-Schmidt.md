@@ -25,7 +25,7 @@
 - **Zweck:** Ich brauchte eine passende ESLint Konfiguration, da ich bisher noch nie eine selbst geschrieben habe
 - **Übernommen:** `eslint.config.js`, nach Wechsel zu `flat/recommended`: Ausführung von `npx eslint . --fix`
 - **Korrigiert/Abgelehnt:** `flat/essential` abgelehnt und stattdessen `flat/recommended` übernommen, da mir eine einheitliche und konsistente Formatierung wichtig ist 
-- **Prüfmethode:** eigener Lauf von `npx eslint .` (5 errors, 0 warnings), erneut nach Wechsel zu `flat/recommended` (5 errors, 40 warnings), zuletzt nach Ausführung von `npx eslint . --fix` (5 errors, 0 warnings)
+- **Prüfmethode:** eigener Lauf von `npx eslint .` (5 errors, 0 warnings), erneut nach Wechsel zu `flat/recommended` (5 errors, 40 warnings), zuletzt nach Ausführung von `npx eslint . --fix` (5 errors, 0 warnings); ganz zum Schluss die 5 leeren Platzhalter-Komponenten gelöscht + Ausführung von `npx eslint .` (0 errors/warnings)
 
 ---
 
