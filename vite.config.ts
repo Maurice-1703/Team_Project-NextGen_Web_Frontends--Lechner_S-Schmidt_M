@@ -71,7 +71,7 @@ export default defineConfig({
 
         // Konzept B: Gefilterte URLs verwenden dieselbe gecachte Session-Übersicht
         // Vue liest die Filter weiterhin aus der URL
-        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^(track|day|level)$/],
+        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^(track|day|level|format)$/],
 
         // Fallback für Navigationen ohne Precache-Treffer.
         // Vue rendert die angeforderte Route neu, wenn das vorgerenderte HTML nicht dazu passt.

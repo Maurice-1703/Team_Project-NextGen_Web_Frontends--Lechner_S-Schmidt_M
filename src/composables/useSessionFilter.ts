@@ -8,6 +8,7 @@ export interface SessionFilters {
   track: string
   day: string
   level: string
+  format: string
 }
 
 function readFilter(value: LocationQuery[string] | undefined, allowed: readonly string[]) {
@@ -18,14 +19,15 @@ function filterSessions(sessions: readonly Session[], filters: SessionFilters) {
   return sessions.filter((session) =>
     (!filters.track || session.trackId === filters.track) &&
     (!filters.day || session.day === filters.day) &&
-    (!filters.level || session.level === filters.level),
+    (!filters.level || session.level === filters.level) &&
+    (!filters.format || session.format === filters.format),
   )
 }
 
 export function useSessionFilter() {
   const route = useRoute()
   const router = useRouter()
-  const { sessions, tracks, days, levels } = useConferenceData()
+  const { sessions, tracks, days, levels, formats } = useConferenceData()
   const trackIds = tracks.map(({ id }) => id)
   const mounted = ref(false)
 
@@ -35,12 +37,13 @@ export function useSessionFilter() {
 
   const activeFilters = computed<SessionFilters>({
     get() {
-      if (!mounted.value) return { track: '', day: '', level: '' }
+      if (!mounted.value) return { track: '', day: '', level: '', format: '' }
 
       return {
         track: readFilter(route.query.track, trackIds),
         day: readFilter(route.query.day, days),
         level: readFilter(route.query.level, levels),
+        format: readFilter(route.query.format, formats),
       }
     },
     set(filters) {
@@ -50,6 +53,7 @@ export function useSessionFilter() {
           track: filters.track || undefined,
           day: filters.day || undefined,
           level: filters.level || undefined,
+          format: filters.format || undefined,
         },
         hash: route.hash,
       })
@@ -59,7 +63,7 @@ export function useSessionFilter() {
   const filtered = computed(() => filterSessions(sessions, activeFilters.value))
 
   function reset() {
-    activeFilters.value = { track: '', day: '', level: '' }
+    activeFilters.value = { track: '', day: '', level: '', format: '' }
   }
 
   return { activeFilters, filtered, reset }

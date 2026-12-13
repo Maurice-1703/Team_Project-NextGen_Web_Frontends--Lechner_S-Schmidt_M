@@ -41,6 +41,10 @@ const levels = readonly(
   [...new Set(data.sessions.map((session) => session.level))],
 )
 
+const formats = readonly(
+  [...new Set(data.sessions.map((session) => session.format))],
+)
+
 // Suchfunktionen: .find() geht Array von vorne durch und gibt erstes Element zurück, für das die Bedingung 'true' ergibt
 function getSessionById(id: string) {
   return data.sessions.find((session) => session.id === id)
@@ -85,6 +89,7 @@ export function useConferenceData() {
     ...data,
     days,
     levels,
+    formats,
     getSessionById,
     getSpeakerById,
     getTrackById,
