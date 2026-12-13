@@ -1,0 +1,68 @@
+# Qualitäts-Gate
+# - GitHub Actions führt diese Datei automatisch aus, sobald sie in diesem Ordner liegt
+# - schlägt ein Schritt fehl (Exit-Code ≠ 0), wird der Job rot
+# - zusammen mit der Branch Protection auf main ist der Merge dann gesperrt
+
+# Name des Workflows
+# - erscheint im Reiter „Actions“ und am PR als „Lint / lint“
+name: Lint
+
+# Wann läuft der Workflow?
+on:
+  # bei jedem Pull Request, der nach main gemergt werden soll
+  # - läuft bei jedem neuen Push auf den PR-Branch erneut
+  # - das ist der eigentliche Gate-Zeitpunkt: vor dem Merge
+  pull_request:
+    branches: [main]
+
+  # bei jedem Push direkt auf main (also auch nach jedem Merge)
+  # - Kontrolle, dass main nach dem Zusammenführen weiterhin sauber ist
+  push:
+    branches: [main]
+
+# Rechte des Workflows
+# - nur Lesen des Codes, mehr braucht das Prüfen nicht
+# - Grundsatz: so wenig Rechte wie möglich, falls ein Paket schädlich wäre
+permissions:
+  contents: read
+
+jobs:
+  # Job-ID „lint“
+  # - genau dieser Name wird in der Branch Protection als „required status check“ ausgewählt
+  lint:
+    # frischer Linux-Server von GitHub, für jeden Lauf neu
+    # - unabhängig davon, ob wir auf Mac oder Windows arbeiten
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Code des PRs bzw. Commits auf den Server holen
+      # - ohne diesen Schritt ist der Server leer
+      - name: Code auschecken
+        uses: actions/checkout@v7
+
+      # 2. Node.js installieren
+      # - Version 24 wie in der README empfohlen (lokal 24.22.0)
+      # - cache: npm speichert heruntergeladene Pakete zwischen Läufen → spätere Läufe sind schneller
+      - name: Node.js einrichten
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # 3. Abhängigkeiten installieren
+      # - npm ci statt npm install: installiert exakt die Versionen aus package-lock.json
+      #   und bricht ab, wenn package.json und package-lock.json nicht zusammenpassen
+      # - so prüft CI genau den Stand, der im Repo committet ist
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      # 4. ESLint (Script „lint“ aus package.json: eslint . --max-warnings 0)
+      # - blockt bei Fehlern UND bei Warnungen
+      # - eigener Schritt, damit man im Log sofort sieht, ob Lint oder Typen das Problem sind
+      - name: ESLint ausführen
+        run: npm run lint
+
+      # 5. TypeScript-Typprüfung (Script „type-check“ aus package.json: vue-tsc -b)
+      # - findet falsche Typen, die ESLint nicht prüft (Angabe: tsc --noEmit empfohlen)
+      - name: Typen prüfen
+        run: npm run type-check

@@ -34,7 +34,7 @@ const speakers = computed(() => getSpeakersBySessionId(props.id))
   <!-- Fall 1: Session gefunden -->
   <article v-if="session">
     <h1>{{ session.title }}</h1>
-    <add-to-program-button :sessionId="session.id"/>
+    <add-to-program-button :session-id="session.id" />
     <p>{{ session.abstract }}</p>
 
     <dl>
@@ -60,7 +60,10 @@ const speakers = computed(() => getSpeakersBySessionId(props.id))
 
     <h2>Speaker</h2>
     <ul>
-      <li v-for="speaker in speakers" :key="speaker.id">
+      <li
+        v-for="speaker in speakers"
+        :key="speaker.id"
+      >
         <RouterLink :to="{ name: 'speaker-detail', params: {id: speaker.id}}">{{ speaker.name }}</RouterLink>
       </li>
     </ul>

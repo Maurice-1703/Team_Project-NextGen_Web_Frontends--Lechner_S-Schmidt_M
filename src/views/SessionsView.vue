@@ -21,11 +21,22 @@ const { activeFilters, filtered, reset } = useSessionFilter()
     />
 
     <h2>Sessionliste</h2>
-    <p role="status">{{ filtered.length }} von {{ sessions.length }} Sessions</p>
-    <p v-if="filtered.length === 0">Keine Sessions passen zu diesen Filtern.</p>
+    <p role="status">
+      {{ filtered.length }} von {{ sessions.length }} Sessions
+    </p>
+    <p v-if="filtered.length === 0">
+      Keine Sessions passen zu diesen Filtern.
+    </p>
 
-    <ul v-else class="session-list" role="list">
-      <li v-for="session in filtered" :key="session.id">
+    <ul
+      v-else
+      class="session-list"
+      role="list"
+    >
+      <li
+        v-for="session in filtered"
+        :key="session.id"
+      >
         <SessionCard :session="session" />
       </li>
     </ul>
