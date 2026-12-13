@@ -47,7 +47,8 @@
 - **Zweck:** die Angabe verlangt ein Gate, das „nicht nur lokales Hilfsmittel“ ist; daher der CI-Workflow, der bei jedem PR läuft
 - **Übernommen:** `.github/workflows/lint.yml`
 - **Korrigiert/Abgelehnt:** einige erklärende Kommentare gelöscht, um die Datei ein bisschen kompakter zu gestalten
-- **Prüfmethode:** erster grüne Lauf im Reiter „Actions“ und geblockter Test-PR
+- **Prüfmethode:** erster grüne Lauf im Reiter „Actions“ und Test-PR mit absichtlich fehlerhafter Datei (any, unbenutzte Variable, console.log, Magic Number): lokal 4 Fehler, Exit-Code 1; CI-Check rot, Merge laut Ruleset gesperrt 
+![Merge blockiert](assets/lint-gate-merge-blockiert.jpeg)
 
 ---
 
