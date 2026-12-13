@@ -4,7 +4,7 @@ CouchCoding ist die Konferenzplattform für die fiktive Frontend-Konferenz **Fro
 
 ## Funktionsumfang
 
-- **Sessionübersicht** mit 20 Sessions und kombinierbaren Filtern für Track, Konferenztag und Level. Die Auswahl steht in der URL und lässt sich als Link teilen.
+- **Sessionübersicht** mit 20 Sessions und kombinierbaren Filtern für Track, Konferenztag, Level und Format. Die Auswahl steht in der URL und lässt sich als Link teilen.
 - **Session-Detailseiten** mit Titel, Abstract, Datum, Uhrzeit, Raum, Track, Level, Format und Links zu den beteiligten Speakern.
 - **Speakerübersicht und 18 Speakerprofile** mit Name, beruflichem Titel, Firma, Bio und Links zu den gehaltenen Sessions.
 - **Mein Couch-Programm** zum Hinzufügen und Entfernen von Sessions. Die Auswahl wird im Browser gespeichert, nach einem Reload wiederhergestellt und nach Konferenztag und Startzeit angezeigt.
@@ -59,7 +59,7 @@ Bei jedem Pull Request und jedem Push auf `main` führt GitHub Actions beide Pr�
 | Adresse | Inhalt |
 | --- | --- |
 | `/` | Weiterleitung zu `/sessions` |
-| `/sessions` | Übersicht mit Filtern nach Track, Konferenztag und Level |
+| `/sessions` | Übersicht mit Filtern nach Track, Konferenztag, Level und Format |
 | `/sessions/:id` | Sessiondetails mit Speakerlinks und Programmauswahl |
 | `/speakers` | Übersicht aller Speaker mit Links zu ihren Profilen |
 | `/speakers/:id` | Speakerprofil mit Bio und Links zu den gehaltenen Sessions |
@@ -70,7 +70,7 @@ Bei jedem Pull Request und jedem Push auf `main` führt GitHub Actions beide Pr�
 
 | Anwendungsteil | Beim Build | Im Browser |
 | --- | --- | --- |
-| Sessionübersicht | `dist/sessions.html` enthält die vollständige Liste mit 20 Sessions. | Nach dem Mounten liest `useSessionFilter()` die URL-Parameter `track`, `day` und `level`. Die aktiven Filter werden mit UND verknüpft. |
+| Sessionübersicht | `dist/sessions.html` enthält die vollständige Liste mit 20 Sessions. | Nach dem Mounten liest `useSessionFilter()` die URL-Parameter `track`, `day`, `level` und `format`. Die aktiven Filter werden mit UND verknüpft. |
 | Sessiondetails | Für jede Session entsteht eine eigene HTML-Datei mit den Detaildaten und Speakerlinks. | Der Programm-Button übernimmt den persönlichen Auswahlzustand, sobald die gespeicherte Auswahl geladen ist. Bis dahin ist er deaktiviert. |
 | Speakerübersicht und Profile | Die Übersicht und alle 18 Profile werden statisch generiert. Name, Bio und Sessionlinks stehen bereits im HTML. | Vue übernimmt nach der Hydration die Navigation innerhalb der App. |
 | Mein Couch-Programm | Die HTML-Datei enthält die Überschrift und den Hinweis „Deine Auswahl wird geladen …“. | Die persönliche Liste wird nach dem Mounten aus der gespeicherten Auswahl aufgebaut. |
