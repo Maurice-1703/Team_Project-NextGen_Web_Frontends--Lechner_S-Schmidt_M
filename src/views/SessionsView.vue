@@ -4,7 +4,7 @@ import SessionFilterBar from '../components/feature/SessionFilterBar.vue'
 import { useConferenceData } from '../composables/useConferenceData'
 import { useSessionFilter } from '../composables/useSessionFilter'
 
-const { conference, sessions, tracks, days, levels } = useConferenceData()
+const { conference, sessions, tracks, days, levels, formats } = useConferenceData()
 const { activeFilters, filtered, reset } = useSessionFilter()
 </script>
 
@@ -17,6 +17,7 @@ const { activeFilters, filtered, reset } = useSessionFilter()
       :tracks="tracks"
       :days="days"
       :levels="levels"
+      :formats="formats"
       @reset="reset"
     />
 

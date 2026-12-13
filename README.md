@@ -4,7 +4,7 @@ CouchCoding ist die Konferenzplattform für die fiktive Frontend-Konferenz **Fro
 
 ## Funktionsumfang
 
-- **Sessionübersicht** mit 20 Sessions und kombinierbaren Filtern für Track, Konferenztag und Level. Die Auswahl steht in der URL und lässt sich als Link teilen.
+- **Sessionübersicht** mit 20 Sessions und kombinierbaren Filtern für Track, Konferenztag, Level und Format. Die Auswahl steht in der URL und lässt sich als Link teilen.
 - **Session-Detailseiten** mit Titel, Abstract, Datum, Uhrzeit, Raum, Track, Level, Format und Links zu den beteiligten Speakern.
 - **Speakerübersicht und 18 Speakerprofile** mit Name, beruflichem Titel, Firma, Bio und Links zu den gehaltenen Sessions.
 - **Mein Couch-Programm** zum Hinzufügen und Entfernen von Sessions. Die Auswahl wird im Browser gespeichert, nach einem Reload wiederhergestellt und nach Konferenztag und Startzeit angezeigt.
@@ -59,7 +59,7 @@ Bei jedem Pull Request und jedem Push auf `main` führt GitHub Actions beide Pr�
 | Adresse | Inhalt |
 | --- | --- |
 | `/` | Weiterleitung zu `/sessions` |
-| `/sessions` | Übersicht mit Filtern nach Track, Konferenztag und Level |
+| `/sessions` | Übersicht mit Filtern nach Track, Konferenztag, Level und Format |
 | `/sessions/:id` | Sessiondetails mit Speakerlinks und Programmauswahl |
 | `/speakers` | Übersicht aller Speaker mit Links zu ihren Profilen |
 | `/speakers/:id` | Speakerprofil mit Bio und Links zu den gehaltenen Sessions |
@@ -70,7 +70,7 @@ Bei jedem Pull Request und jedem Push auf `main` führt GitHub Actions beide Pr�
 
 | Anwendungsteil | Beim Build | Im Browser |
 | --- | --- | --- |
-| Sessionübersicht | `dist/sessions.html` enthält die vollständige Liste mit 20 Sessions. | Nach dem Mounten liest `useSessionFilter()` die URL-Parameter `track`, `day` und `level`. Die aktiven Filter werden mit UND verknüpft. |
+| Sessionübersicht | `dist/sessions.html` enthält die vollständige Liste mit 20 Sessions. | Nach dem Mounten liest `useSessionFilter()` die URL-Parameter `track`, `day`, `level` und `format`. Die aktiven Filter werden mit UND verknüpft. |
 | Sessiondetails | Für jede Session entsteht eine eigene HTML-Datei mit den Detaildaten und Speakerlinks. | Der Programm-Button übernimmt den persönlichen Auswahlzustand, sobald die gespeicherte Auswahl geladen ist. Bis dahin ist er deaktiviert. |
 | Speakerübersicht und Profile | Die Übersicht und alle 18 Profile werden statisch generiert. Name, Bio und Sessionlinks stehen bereits im HTML. | Vue übernimmt nach der Hydration die Navigation innerhalb der App. |
 | Mein Couch-Programm | Die HTML-Datei enthält die Überschrift und den Hinweis „Deine Auswahl wird geladen …“. | Die persönliche Liste wird nach dem Mounten aus der gespeicherten Auswahl aufgebaut. |
@@ -141,14 +141,16 @@ eslint.config.js     Lint-Regeln für das Qualitäts-Gate
 
 1. Was hat uns beim AI-Einsatz am meisten überrascht und warum?
 - Maurice: Beim ersten Lauf hat das Gate nicht AI-Code gefunden, sondern die 5 leeren Platzhalter-Komponenten aus Schritt 1, sprich unsere eigenen Altlasten. Die Komponenten waren fehlerhaft, da sie nur ein leeres template-Tag hatten und nirgends importiert wurden. Seit Schritt 1 haben wir sie nicht weiter verwendet. Ich habe aber ehrlich gesagt nicht erwartet, dass das Gate AI-generierten Code, der behoben werden muss, findet. Bisher hat die Arbeit mit AI bis auf einige Ausnahmen reibungslos geklappt. In dem Sinne war ich eher davon überrascht wie gut die Zusammenarbeit mit zwei unterschiedlichen AIs an einem gemeinsamen Projekt funktioniert hat.
-- Sam:
+- Sam: Ich war überrascht, wie viele Teile der App bei einem zusätzlichen Dropdown zusammenspielen. Beim Formatfilter konnte Codex an die vorhandene Filterlogik anknüpfen und die Optionen direkt aus den Session-Daten ableiten. Beim Blick auf die gefilterte URL wurde mir klar, dass auch Workbox den neuen Parameter berücksichtigen muss, damit die URL beim Offline-Aufruf direkt zur gecachten Sessionübersicht passt. Das Dropdown selbst war schnell umgesetzt. Hilfreicher war für mich, die Änderung einmal vom Klick über die URL bis zum Offline-Reload durchzugehen. So konnte ich nachvollziehen, warum die kleine Änderung an der Workbox-Konfiguration dazugehört.
 
 2. Eine konkrete Stelle, an der wir einen AI-Vorschlag bewusst abgelehnt oder stark verändert haben - was war der Auslöser?
 - Maurice: Claude hat flat/essential vorgeschlagen, jedoch habe ich mich für flat/recommended entschieden. Als Folge wurden ca. 100 Zeilen in 9 Dateien geändert, was außerdem ein Risiko für Merge-Konflikte mit Sam darstellte. Da ich wusste, dass Sam gerade nicht am Projekt arbeitet, habe ich mich dafür entschieden, damit eine striktere und einheitliche Formatierung in unserem Projekt zum Standard wird. Die AI hingegen hat nur auf möglichst wenig Aufwand optimiert. Dass `--fix` geholfen hat, habe ich an den 0 warnings und einem erfolgreichen build feststellen können.
-- Sam:
+- Sam: Bei der Auswertung habe ich eine Aussage aus dem AI-Testplan enger gefasst. Dort wurde der manuelle Offline-Reload als Nachweis für die Auslieferung aus dem Precache beschrieben. In meinem Chrome-Network-Panel konnte ich sehen, dass der Service Worker das Dokument geliefert hat und `s08` weiterhin sichtbar war. Welchen Precache-Eintrag Workbox dabei konkret verwendet, haben die separaten Abrufe von Codex gezeigt. Für meinen manuellen Test halte ich deshalb genau die beiden Beobachtungen aus dem Browser fest. Den direkten Treffer auf `sessions.html` ordne ich dem separaten Test zu. So lässt sich beim Gegenlesen nachvollziehen, welche Prüfung welche Aussage belegt.
 
 3. Wo würden wir AI künftig bewusst nicht einsetzen - und warum nicht?
 - Maurice: Ich versuche so weit wie möglich Claude als Tutor zu benutzen und mir keine kompletten Files generieren zu lassen, damit das hier ein Lernprozess bleibt. Heute habe ich jedoch zum Beispiel `eslint.config.js` und `lint.yml` vollständig generieren lassen und dann nur kleine Änderungen vorgenommen. Testbeobachtungen würde ich in Zukunft weiterhin nicht von der AI übernehmen lassen, das klappt nicht einwandfrei - wie die Vergangenheit bereits gezeigt hat: Die AI sagte voraus, der Offline-Reload würde scheitern, DevTools zeigte jedoch die über `navigateFallback` ausgelieferte Seite.
-- Sam:
+- Sam: Bei solchen Testbeobachtungen würde ich den Browser weiterhin selbst bedienen und die Ergebnisse selbst festhalten. Codex kann mir vorher helfen, aus den Session-Daten die erwarteten Treffer für einen konkreten Fall abzuleiten. Beim Formatfilter habe ich dann selbst im Produktionspreview geprüft, ob nach einem Direktaufruf und Reload `s08` sichtbar bleibt, ob der Reset wieder alle 20 Sessions zeigt und was beim Offline-Reload in DevTools steht. Wenn ein Test scheitert, soll im AI-Log auch genau dieser Lauf stehen. So kann ich beim Review erklären, was ich tatsächlich gesehen habe und welche Aussage ich mit dem Test belegen kann.
 
-### Gemeinsame Schlussbemerkung: TBD
+### Gemeinsame Schlussbemerkung
+
+Maurice hat am Lint-Gate gesehen, was schon der erste Lauf über den vorhandenen Code verrät. Sam hat am Formatfilter gemerkt, dass sich auch eine kleine Änderung in der Oberfläche auf den Offline-Betrieb auswirken kann. Für beide gehört zum AI-Einsatz, die Vorschläge am eigenen Projekt zu prüfen und die Ergebnisse nachvollziehbar festzuhalten.

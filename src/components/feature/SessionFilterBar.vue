@@ -1,11 +1,12 @@
 ﻿<script setup lang="ts">
 import type { SessionFilters } from '../../composables/useSessionFilter'
-import type { SessionLevel, Track } from '../../types/conference'
+import type { SessionFormat, SessionLevel, Track } from '../../types/conference'
 
 defineProps<{
   tracks: readonly Track[]
   days: readonly string[]
   levels: readonly SessionLevel[]
+  formats: readonly SessionFormat[]
 }>()
 
 const filters = defineModel<SessionFilters>({ required: true })
@@ -65,6 +66,21 @@ function changeFilter(key: keyof SessionFilters, event: Event) {
           :key="level"
           :value="level"
         >{{ level }}</option>
+      </select>
+    </label>
+
+    <label>
+      Format
+      <select
+        :value="filters.format"
+        @change="changeFilter('format', $event)"
+      >
+        <option value="">Alle Formate</option>
+        <option
+          v-for="format in formats"
+          :key="format"
+          :value="format"
+        >{{ format }}</option>
       </select>
     </label>
 
